@@ -44,8 +44,8 @@ function App() {
     ))
   }, [activeFileId])
 
-  const createFile = () => {
-    const newFile = {
+  const createFile = (fileData = null) => {
+    const newFile = fileData || {
       id: `file-${Date.now()}`,
       name: 'Untitled.md',
       content: ''

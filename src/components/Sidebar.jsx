@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { v4 as uuidv4 } from 'uuid'
 
 export default function Sidebar({ files, activeFileId, onSelect, onCreate, onDelete, onRename }) {
   const [editingId, setEditingId] = useState(null)
@@ -36,7 +35,8 @@ export default function Sidebar({ files, activeFileId, onSelect, onCreate, onDel
           name: file.name,
           content: text
         }
-        onSelect(newFile.id)
+        // 创建文件并选中新文件
+        onCreate(newFile)
       }
     }
     input.click()
